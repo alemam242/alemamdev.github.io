@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alemam | Software Engineer - Terminal Portfolio</title>
+    <meta name="description" content="Alemam - Software Engineer at Coder71 Ltd. Specialized in Laravel, Livewire, Inertia, and Vue.js.">
+    
+    <!-- Tailwind & Fonts -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Animation Libraries -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/typed.js@2.0.16/dist/typed.umd.js"></script>
+
+    <style>
+        :root {
+            --terminal-bg: #0a0a0a;
+            --laravel-red: #ff2d20;
+            --terminal-green: #4ade80;
+            --terminal-text: #f3f4f6;
+        }
+
+        body {
+            background-color: #050505;
+            color: var(--terminal-text);
+            font-family: 'Fira Code', monospace;
+            scroll-behavior: smooth;
+        }
+
+        .terminal-window {
+            background: var(--terminal-bg);
+            border: 1px solid #262626;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .terminal-header {
+            background: #171717;
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            border-bottom: 1px solid #262626;
+        }
+
+        .dot { width: 12px; height: 12px; border-radius: 50%; margin-right: 8px; }
+        .dot-red { background: #ff5f56; }
+        .dot-yellow { background: #ffbd2e; }
+        .dot-green { background: #27c93f; }
+
+        .glass-card {
+            background: rgba(23, 23, 23, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .glass-card:hover {
+            border-color: var(--laravel-red);
+            background: rgba(23, 23, 23, 0.8);
+            transform: translateY(-8px);
+        }
+
+        .skill-tag {
+            background: rgba(255, 45, 32, 0.1);
+            color: #ff4d42;
+            border: 1px solid rgba(255, 45, 32, 0.2);
+        }
+
+        /* Scanline Effect */
+        .scanline {
+            width: 100%; height: 100%;
+            background: linear-gradient(0deg, rgba(0,0,0,0) 0%, rgba(255,255,255,0.02) 50%, rgba(0,0,0,0) 100%);
+            position: fixed; top: 0; z-index: 1000; pointer-events: none;
+            animation: scan 10s linear infinite;
+        }
+
+        @keyframes scan { from { top: -100%; } to { top: 100%; } }
+
+        .cursor { animation: blink 1s infinite; }
+        @keyframes blink { 50% { opacity: 0; } }
+
+        ::selection { background: var(--laravel-red); color: white; }
+    </style>
+</head>
+<body class="p-4 md:p-12">
+    <div class="scanline"></div>
+
+    <nav class="max-w-6xl mx-auto mb-16 flex justify-between items-center" data-aos="fade-down">
+        <div class="text-xl font-bold tracking-widest">
+            <span class="text-red-500">ALEMAM</span><span class="text-gray-500 text-sm">@CODER71</span>
+        </div>
+        <div class="hidden md:flex space-x-8 text-xs font-medium uppercase tracking-widest">
+            <a href="#about" class="hover:text-red-500 transition">./bio</a>
+            <a href="#experience" class="hover:text-red-500 transition">./exp</a>
+            <a href="#projects" class="hover:text-red-500 transition">./work</a>
+            <a href="#contact" class="hover:text-red-500 transition">./contact</a>
+        </div>
+    </nav>
+
+    <main class="max-w-6xl mx-auto">
+        
+        <!-- Hero: Terminal -->
+        <section class="terminal-window mb-24" data-aos="zoom-in">
+            <div class="terminal-header">
+                <div class="dot dot-red"></div>
+                <div class="dot dot-yellow"></div>
+                <div class="dot dot-green"></div>
+                <div class="ml-4 text-[10px] text-gray-500 uppercase tracking-widest font-bold">session: alemam_dev</div>
+            </div>
+            <div class="p-6 md:p-12">
+                <div class="mb-6 font-mono text-sm md:text-base">
+                    <span class="text-green-400">alemam@coder71</span>:<span class="text-blue-400">~</span>$ 
+                    <span id="type-header"></span>
+                </div>
+                
+                <div id="hero-content" class="opacity-0 transition-opacity duration-1000">
+                    <h1 class="text-4xl md:text-7xl font-bold mb-6">
+                        Software <span class="text-red-600">Engineer</span>
+                    </h1>
+                    <p class="text-gray-400 text-lg md:text-xl max-w-3xl leading-relaxed mb-10">
+                        Crafting high-performance web applications at <span class="text-white border-b border-red-600">Coder71 Ltd</span>. 
+                        Focused on scalable E-commerce solutions and Laravel architecture.
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="#projects" class="bg-red-600 hover:bg-red-700 text-white px-8 py-3 rounded-md text-sm font-bold transition-all hover:scale-105">
+                            php artisan projects:list
+                        </a>
+                        <a href="#contact" class="border border-gray-700 hover:border-red-500 px-8 py-3 rounded-md text-sm font-bold transition-all">
+                            ./contact_me
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Me -->
+        <section id="about" class="grid md:grid-cols-2 gap-16 mb-32 items-start">
+            <div data-aos="fade-right">
+                <h2 class="text-3xl font-bold mb-8 flex items-center">
+                    <span class="text-red-500 mr-4 font-mono text-xl">01.</span> whoami
+                </h2>
+                <div class="space-y-6 text-gray-400 leading-relaxed">
+                    <p>
+                        Hello! I'm Alemam, a Software Engineer based in <span class="text-green-400">Bangladesh</span>. 
+                        I hold a BSc in Computer Science & Engineering from <span class="text-white">BUBT</span> (Bangladesh University of Business And Technology).
+                    </p>
+                    <p>
+                        With over a year of full-time focus on <span class="text-white">E-commerce ecosystems</span>, I specialize in building feature-rich platforms like 
+                        <span class="text-red-400">Emartway</span> and <span class="text-red-400">Tekka</span>. I thrive on translating complex client requirements into clean, maintainable code.
+                    </p>
+                </div>
+            </div>
+            
+            <div data-aos="fade-left" class="grid grid-cols-2 gap-4">
+                <div class="glass-card p-6 rounded-xl">
+                    <h4 class="text-red-500 font-bold mb-4 text-xs uppercase tracking-tighter">Backend Core</h4>
+                    <ul class="text-sm space-y-2 text-gray-300">
+                        <li>➜ PHP / Laravel</li>
+                        <li>➜ MySQL / PostgreSQL</li>
+                        <li>➜ SQLite / Redis</li>
+                    </ul>
+                </div>
+                <div class="glass-card p-6 rounded-xl">
+                    <h4 class="text-blue-500 font-bold mb-4 text-xs uppercase tracking-tighter">Frontend Stack</h4>
+                    <ul class="text-sm space-y-2 text-gray-300">
+                        <li>➜ Inertia + Vue.js</li>
+                        <li>➜ Livewire / Alpine</li>
+                        <li>➜ Tailwind / CSS</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Experience Timeline -->
+        <section id="experience" class="mb-32">
+            <h2 class="text-3xl font-bold mb-12" data-aos="fade-up">
+                <span class="text-red-500 mr-4 font-mono text-xl">02.</span> system_logs
+            </h2>
+            <div class="border-l-2 border-gray-800 ml-4 pl-8 space-y-12">
+                <div class="relative" data-aos="fade-up">
+                    <div class="absolute -left-[41px] top-0 w-4 h-4 bg-red-600 rounded-full border-4 border-black"></div>
+                    <h3 class="text-xl font-bold">Software Engineer @ Coder71 Ltd</h3>
+                    <p class="text-red-500 text-sm font-mono mt-1">Current Position</p>
+                    <p class="mt-4 text-gray-400 max-w-2xl">
+                        Leading backend development for large-scale e-commerce platforms. 
+                        Implementing dynamic features, API integrations, and optimizing database performance 
+                        using Laravel and Vue.js.
+                    </p>
+                </div>
+                <div class="relative" data-aos="fade-up">
+                    <div class="absolute -left-[41px] top-0 w-4 h-4 bg-gray-700 rounded-full border-4 border-black"></div>
+                    <h3 class="text-xl font-bold">BSc in Computer Science & Engineering</h3>
+                    <p class="text-gray-500 text-sm font-mono mt-1">BUBT (Bangladesh University of Business And Technology)</p>
+                    <p class="mt-4 text-gray-400">Academic foundation in algorithms, system design, and software engineering principles.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects -->
+        <section id="projects" class="mb-32">
+            <h2 class="text-3xl font-bold mb-12" data-aos="fade-up">
+                <span class="text-red-500 mr-4 font-mono text-xl">03.</span> ls -la ./projects
+            </h2>
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- E-commerce Focus -->
+                <div class="glass-card p-8 rounded-2xl group" data-aos="fade-up">
+                    <div class="flex justify-between items-start mb-6">
+                        <i class="fas fa-shopping-cart text-3xl text-red-500"></i>
+                        <div class="flex space-x-3 text-gray-500">
+                            <i class="fab fa-github"></i>
+                            <i class="fas fa-external-link-alt"></i>
+                        </div>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 group-hover:text-red-500 transition">Emartway & Tekka</h3>
+                    <p class="text-gray-400 text-sm mb-6">Full-scale e-commerce solutions featuring advanced filtering, multi-vendor support, and custom checkout workflows.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="text-[10px] skill-tag px-2 py-1 rounded">Laravel</span>
+                        <span class="text-[10px] skill-tag px-2 py-1 rounded">Inertia.js</span>
+                        <span class="text-[10px] skill-tag px-2 py-1 rounded">MySQL</span>
+                    </div>
+                </div>
+
+                <!-- BDCrictime -->
+                <div class="glass-card p-8 rounded-2xl group" data-aos="fade-up" data-aos-delay="100">
+                    <div class="flex justify-between items-start mb-6">
+                        <i class="fas fa-baseball-bat-ball text-3xl text-blue-500"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 group-hover:text-red-500 transition">BDCrictime</h3>
+                    <p class="text-gray-400 text-sm mb-6">Contributing to one of Bangladesh's leading cricket platforms, focusing on real-time data and high-traffic performance.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="text-[10px] skill-tag px-2 py-1 rounded">Laravel</span>
+                        <span class="text-[10px] skill-tag px-2 py-1 rounded">Livewire</span>
+                        <span class="text-[10px] skill-tag px-2 py-1 rounded">Redis</span>
+                    </div>
+                </div>
+
+                <!-- CVBox -->
+                <div class="glass-card p-8 rounded-2xl group" data-aos="fade-up">
+                    <div class="flex justify-between items-start mb-6">
+                        <i class="fas fa-file-invoice text-3xl text-green-500"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 group-hover:text-red-500 transition">CVBox & HOB</h3>
+                    <p class="text-gray-400 text-sm mb-6">Specialized recruitment and business management tools developed for streamlined organizational workflows.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="text-[10px] skill-tag px-2 py-1 rounded">PHP</span>
+                        <span class="text-[10px] skill-tag px-2 py-1 rounded">Alpine.js</span>
+                        <span class="text-[10px] skill-tag px-2 py-1 rounded">PostgreSQL</span>
+                    </div>
+                </div>
+
+                <!-- SBDC -->
+                <div class="glass-card p-8 rounded-2xl group" data-aos="fade-up" data-aos-delay="100">
+                    <div class="flex justify-between items-start mb-6">
+                        <i class="fas fa-microchip text-3xl text-yellow-500"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 group-hover:text-red-500 transition">SBDC</h3>
+                    <p class="text-gray-400 text-sm mb-6">Corporate project implementation focusing on security and custom business requirements.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="text-[10px] skill-tag px-2 py-1 rounded">TALL Stack</span>
+                        <span class="text-[10px] skill-tag px-2 py-1 rounded">SQLite</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact -->
+        <section id="contact" class="mb-32 text-center" data-aos="fade-up">
+            <h2 class="text-3xl font-bold mb-4">Get In Touch</h2>
+            <p class="text-gray-400 mb-10 max-w-lg mx-auto">
+                Currently open to discussing new projects, backend architecture, or just tech talk.
+            </p>
+            <div class="inline-block p-1 rounded-xl bg-gradient-to-r from-red-600 to-transparent">
+                <a href="mailto:your-email@example.com" class="bg-black block px-12 py-4 rounded-lg hover:bg-transparent transition-all font-bold">
+                    php artisan mail:send --to=alemam
+                </a>
+            </div>
+            
+            <div class="flex justify-center space-x-6 mt-12 text-gray-500 text-2xl">
+                <a href="#" class="hover:text-white transition"><i class="fab fa-github"></i></a>
+                <a href="#" class="hover:text-white transition"><i class="fab fa-linkedin"></i></a>
+                <a href="#" class="hover:text-white transition"><i class="fab fa-twitter"></i></a>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="text-center py-12 border-t border-gray-900 text-gray-600 text-[10px] tracking-[0.3em] uppercase">
+        Designed & Built by Alemam // Coder71 Ltd // 2025
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 1000, once: true });
+
+        new Typed('#type-header', {
+            strings: [
+                'php artisan alemam:info',
+                'vilt_stack_status --check',
+                'echo "Hello Bangladesh!"',
+                'php artisan make:awesome-features'
+            ],
+            typeSpeed: 60,
+            backSpeed: 30,
+            loop: true,
+            onStringTyped: (arrayPos) => {
+                if(arrayPos === 0) {
+                    document.getElementById('hero-content').classList.replace('opacity-0', 'opacity-100');
+                }
+            }
+        });
+    </script>
+</body>
+</html>
